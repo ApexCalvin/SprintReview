@@ -160,7 +160,7 @@ button:disabled { cursor: wait; opacity: .65; }
 
 .page-shell {
   display: grid;
-  grid-template-columns: minmax(230px, 278px) minmax(0, 760px);
+  grid-template-columns: minmax(250px, 300px) minmax(0, 760px);
   justify-content: center;
   gap: clamp(28px, 5vw, 70px);
   width: min(1160px, calc(100% - 48px));
@@ -171,7 +171,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .profile-pane { position: sticky; top: 34px; }
 
 .profile-card {
-  padding: 30px 27px 25px;
+  padding: 32px 30px 28px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -417,7 +417,7 @@ button.hashtag-chip:hover, .hashtag-chip.active { color: #315443; background: #d
 @media (max-width: 900px) {
   .topbar { grid-template-columns: auto minmax(220px, 1fr); gap: 18px; padding-inline: 24px; }
   .topbar-note { display: none; }
-  .page-shell { grid-template-columns: 220px minmax(0, 1fr); gap: 26px; width: calc(100% - 40px); margin-top: 38px; }
+  .page-shell { grid-template-columns: 240px minmax(0, 1fr); gap: 26px; width: calc(100% - 40px); margin-top: 38px; }
   .profile-card { padding: 24px 20px; }
   .profile-card h1 { font-size: 25px; }
   .feed-heading { align-items: start; }

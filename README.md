@@ -1,24 +1,24 @@
-# Journal API
+# SprintReview Journal
 
-Small Spring Boot REST API for creating and managing journal entries. It uses Java 21, Maven, Spring Data JPA, and MySQL. Liquibase and authentication are intentionally deferred.
+Private journal MVP with a static HTML/CSS/JavaScript frontend and a Spring Boot REST API. The backend uses Java 21, Maven, Spring Data JPA, and MySQL. Liquibase and authentication are intentionally deferred.
 
 ## Architecture at a glance
 
-![SprintReview backend architecture](docs/backend-architecture.svg)
+![SprintReview full-stack architecture](docs/backend-architecture.svg)
 
 ## Run with Docker
 
-From the `SprintReview/Backend` directory:
+From the `SprintReview` project root:
 
 ```sh
 docker compose up --build
 ```
 
-The API listens at `http://localhost:8080`; MySQL is exposed on port `3306`.
+Compose builds and starts three containers: the frontend, Spring Boot API, and MySQL database. Open the journal at [http://localhost:5500](http://localhost:5500). The API is available at `http://localhost:8080`; MySQL is exposed on port `3306`.
 
 ### Open Swagger UI
 
-1. Start the containers with `docker compose up --build` from `SprintReview/Backend`.
+1. Start the containers with `docker compose up --build` from `SprintReview`.
 2. Wait for the API container to finish starting.
 3. Open [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) in your browser. You can try each endpoint from the page.
 
@@ -28,7 +28,7 @@ To stop the services, press Ctrl+C, then run `docker compose down`. The database
 
 ## Run locally
 
-Start a MySQL server and create a database named `journal`, then set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` as needed. From `SprintReview/Backend`, run:
+For backend-only local development, start a MySQL server and create a database named `journal`, then set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` as needed. From `SprintReview/Backend`, run:
 
 ```sh
 mvn spring-boot:run

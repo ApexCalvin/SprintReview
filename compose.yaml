@@ -19,7 +19,9 @@ services:
 
   # API container: builds/runs the Spring Boot service and connects to the db container.
   api:
-    build: .
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
     depends_on:
       db:
         condition: service_healthy
@@ -29,6 +31,16 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-journal_dev_password}
     ports:
       - "8080:8080"
+
+  # Frontend container: serves the static HTML, CSS, and JavaScript with Nginx.
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5500:80"
+    depends_on:
+      - api
 
 volumes:
   mysql-data:

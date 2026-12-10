@@ -62,7 +62,7 @@ function setStatus(message = "", isError = false) {
 
 function explainApiError(error) {
   if (error instanceof TypeError) {
-    return "Could not reach the API. Make sure the backend is running at localhost:8080 and allows requests from this page.";
+    return "Could not reach the API. Make sure the Sprint Review backend is running at localhost:8080 and allows requests from this page.";
   }
   return error.message || "Something went wrong. Please try again.";
 }
@@ -123,9 +123,9 @@ function renderEntry(entry) {
 
 function renderEmptyState() {
   if (activeTag) {
-    return `<div class="empty-state"><div class="empty-mark" aria-hidden="true">#</div><h3>No entries with #${escapeHtml(displayTagName(activeTag))}</h3><p>Try another hashtag or clear your search to see every entry.</p></div>`;
+    return `<div class="empty-state"><div class="empty-mark" aria-hidden="true">#</div><h3>No work logs tagged #${escapeHtml(displayTagName(activeTag))}</h3><p>Try another technology tag or clear your search to see all your sprint notes.</p></div>`;
   }
-  return `<div class="empty-state"><div class="empty-mark" aria-hidden="true">✳</div><h3>Your first entry is waiting.</h3><p>Capture a thought, a small moment, or anything you want to remember.</p><button class="primary-button empty-write" type="button">Write an entry</button></div>`;
+  return `<div class="empty-state"><div class="empty-mark" aria-hidden="true">✳</div><h3>Start recording your sprint work.</h3><p>Log accomplishments, decisions, challenges, and outcomes while they’re fresh. Your future self will thank you at evaluation time.</p><button class="primary-button empty-write" type="button">Log sprint work</button></div>`;
 }
 
 function render() {
@@ -135,7 +135,7 @@ function render() {
   document.querySelector("#hashtag-total").textContent = uniqueTags.size;
   document.querySelector("#feed-subtitle").textContent = activeTag
     ? `${filteredEntries.length} ${filteredEntries.length === 1 ? "entry" : "entries"} tagged #${displayTagName(activeTag)}`
-    : "A running record, from newest to oldest.";
+    : "A running record of your contributions, newest first.";
   activeFilter.hidden = !activeTag;
   activeFilterName.textContent = activeTag ? `#${displayTagName(activeTag)}` : "";
   clearSearchButton.hidden = !tagSearchInput.value;
@@ -205,7 +205,7 @@ entryList.addEventListener("click", async (event) => {
     await apiRequest(`/entries/${encodeURIComponent(entryId)}`, { method: "DELETE" });
     entries = entries.filter((item) => String(item.id) !== String(entryId));
     render();
-    showToast("Entry deleted.");
+    showToast("Work log entry deleted.");
   } catch (error) {
     deleteButton.disabled = false;
     showToast(explainApiError(error), true);
@@ -246,7 +246,7 @@ entryForm.addEventListener("submit", async (event) => {
   const hashtags = parseHashtags(document.querySelector("#entry-hashtags").value);
 
   if (!title || !content) {
-    showToast("Please add both a title and an entry.", true);
+    showToast("Please add a sprint ID or card and a work summary.", true);
     return;
   }
 
@@ -259,12 +259,12 @@ entryForm.addEventListener("submit", async (event) => {
     });
     closeComposer();
     await loadEntries();
-    showToast("Your entry is saved.");
+    showToast("Your work log entry is saved.");
   } catch (error) {
     showToast(explainApiError(error), true);
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Save entry";
+    submitButton.textContent = "Save work log";
   }
 });
 
