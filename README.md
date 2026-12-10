@@ -1,10 +1,20 @@
 # SprintReview Journal
 
-Private journal MVP with a static HTML/CSS/JavaScript frontend and a Spring Boot REST API. The backend uses Java 21, Maven, Spring Data JPA, and MySQL. Liquibase and authentication are intentionally deferred.
+Private journal MVP with a static HTML/CSS/JavaScript frontend and a Spring Boot REST API. The backend uses Java 21, Maven, Spring Data JPA, Liquibase-managed database changes, and MySQL. Liquibase now creates and updates the database schema and loads sample data. Authentication is not implemented yet.
 
 ## Architecture at a glance
 
 ![SprintReview full-stack architecture](docs/backend-architecture.svg)
+
+## System requirements
+
+To run the full app with Docker:
+
+- Docker Desktop, or Docker Engine with the Docker Compose v2 plugin, running on your machine.
+- A web browser.
+- Ports `5500`, `8080`, and `3306` available for the frontend, API, and MySQL database.
+
+The Docker setup includes MySQL, so you do not need to install it separately. To build or run the backend directly on your machine, install a Java 21 JDK and Apache Maven 3.6.3 or newer. Spring Boot 3.5.16 supports Maven 3.6.3 and later. [Spring Boot 3.5 system requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html)
 
 ## Run with Docker
 
@@ -33,6 +43,10 @@ For backend-only local development, start a MySQL server and create a database n
 ```sh
 mvn spring-boot:run
 ```
+
+## Database changes
+
+Liquibase applies the versioned schema changelog in `Backend/src/main/resources/db/changelog/db.changelog-master.yaml` when the API starts. On a new or empty database, it creates the journal and hashtag tables and loads five clearly labeled, dated sample entries with tags for Java, SpringBoot, MySQL, Swagger, JUnit, Mockito, JavaScript, HTML, CSS, Docker, and Liquibase. The descriptions explain each technology's role. Existing journal entries are preserved, and sample entries are skipped when the journal already contains data. Hibernate validates that the schema matches the JPA entities; it does not create or update tables. Add future schema changes as new changesets rather than editing changesets that have already run.
 
 ## API
 

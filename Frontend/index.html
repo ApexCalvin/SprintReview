@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" type="image/svg+xml" href="assets/sprint-review-mark.svg">
   <title>Sprint Review — Work log</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -11,7 +12,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Sprint Review home">
-      <span class="brand-mark" aria-hidden="true">s</span>
+      <img class="brand-mark" src="assets/sprint-review-mark.svg" alt="" aria-hidden="true">
       <span>Sprint Review</span>
     </a>
 
@@ -29,7 +30,9 @@
   <main class="page-shell" id="top">
     <aside class="profile-pane" aria-labelledby="profile-title">
       <div class="profile-card">
-        <div class="profile-avatar" aria-hidden="true">S</div>
+        <div class="profile-avatar" aria-hidden="true">
+          <img src="assets/sprint-review-mark.svg" alt="">
+        </div>
         <p class="eyebrow">YOUR WORK LOG</p>
         <h1 id="profile-title">Your achievements,<br>captured.</h1>
         <p class="profile-copy">Record what you worked on each sprint, the impact you made, and the tools and technologies you used.</p>
@@ -50,7 +53,7 @@
       <div class="feed-heading">
         <div>
           <p class="eyebrow">SPRINT NOTES</p>
-          <h2 id="feed-title">What did you accomplish this sprint?</h2>
+          <h2 id="feed-title">Hi developer, what did you accomplish this sprint?</h2>
           <p class="feed-subtitle" id="feed-subtitle">A running record of your contributions, newest first.</p>
         </div>
         <button class="primary-button write-button" id="open-composer" type="button">

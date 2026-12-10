@@ -1,0 +1,210 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-journal-entries
+      author: sprint-review
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: journal_entries
+      changes:
+        - createTable:
+            tableName: journal_entries
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_journal_entries
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP(6)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP(6)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 002-create-hashtags
+      author: sprint-review
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: hashtags
+      changes:
+        - createTable:
+            tableName: hashtags
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_hashtags
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uq_hashtags_name
+
+  - changeSet:
+      id: 003-create-journal-entry-hashtags
+      author: sprint-review
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: journal_entry_hashtags
+      changes:
+        - createTable:
+            tableName: journal_entry_hashtags
+            columns:
+              - column:
+                  name: journal_entry_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: hashtag_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: journal_entry_hashtags
+            columnNames: journal_entry_id, hashtag_id
+            constraintName: pk_journal_entry_hashtags
+        - addForeignKeyConstraint:
+            baseTableName: journal_entry_hashtags
+            baseColumnNames: journal_entry_id
+            referencedTableName: journal_entries
+            referencedColumnNames: id
+            constraintName: fk_entry_hashtags_entry
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: journal_entry_hashtags
+            baseColumnNames: hashtag_id
+            referencedTableName: hashtags
+            referencedColumnNames: id
+            constraintName: fk_entry_hashtags_hashtag
+            onDelete: CASCADE
+
+  - changeSet:
+      id: 004-seed-demo-hashtags
+      author: sprint-review
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM journal_entries
+      changes:
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'Java' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'Java')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'SpringBoot' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'SpringBoot')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'MySQL' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'MySQL')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'Docker' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'Docker')"
+
+  - changeSet:
+      id: 005-seed-demo-journal-entries
+      author: sprint-review
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM journal_entries
+      changes:
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Build a journal entry API', 'Sample data: document a backend feature, the work completed, and its outcome here. Replace this text with your own sprint notes.', CURRENT_TIMESTAMP(6), CURRENT_TIMESTAMP(6) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Build a journal entry API')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Add reusable technology tags', 'Sample data: note how you designed or implemented a feature, the decisions you made, and what you learned. Replace this text with your own sprint notes.', CURRENT_TIMESTAMP(6), CURRENT_TIMESTAMP(6) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Add reusable technology tags')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Run the app with Docker', 'Sample data: record a delivery, the tools used, and the result for your team. Replace this text with your own sprint notes.', CURRENT_TIMESTAMP(6), CURRENT_TIMESTAMP(6) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Run the app with Docker')"
+
+  - changeSet:
+      id: 006-link-demo-tags-to-entries
+      author: sprint-review
+      changes:
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('Java', 'SpringBoot') WHERE e.title = 'SAMPLE: Build a journal entry API'"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('Java', 'MySQL') WHERE e.title = 'SAMPLE: Add reusable technology tags'"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('Docker', 'SpringBoot') WHERE e.title = 'SAMPLE: Run the app with Docker'"
+
+  - changeSet:
+      id: 007-expand-demo-sprint-history
+      author: sprint-review
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: "0"
+            sql: "SELECT COUNT(*) FROM journal_entries WHERE title NOT IN ('SAMPLE: Build a journal entry API', 'SAMPLE: Add reusable technology tags', 'SAMPLE: Run the app with Docker')"
+      changes:
+        - sql:
+            sql: "DELETE FROM journal_entry_hashtags WHERE journal_entry_id IN (SELECT id FROM journal_entries WHERE title IN ('SAMPLE: Build a journal entry API', 'SAMPLE: Add reusable technology tags', 'SAMPLE: Run the app with Docker'))"
+        - sql:
+            sql: "DELETE FROM journal_entries WHERE title IN ('SAMPLE: Build a journal entry API', 'SAMPLE: Add reusable technology tags', 'SAMPLE: Run the app with Docker')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'Swagger' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'Swagger')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'JUnit' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'JUnit')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'Mockito' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'Mockito')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'JavaScript' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'JavaScript')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'HTML' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'HTML')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'CSS' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'CSS')"
+        - sql:
+            sql: "INSERT INTO hashtags (name) SELECT 'Liquibase' WHERE NOT EXISTS (SELECT 1 FROM hashtags WHERE name = 'Liquibase')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Build the journal entry API', 'Sample sprint log. Java is the programming language used for the backend. Spring Boot provides the framework for building and wiring the REST API. MySQL stores journal entries persistently so they remain available after the app restarts.', CAST('2026-11-15 09:00:00.000000' AS DATETIME(6)), CAST('2026-11-15 09:00:00.000000' AS DATETIME(6)) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Build the journal entry API')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Add hashtag CRUD and API documentation', 'Sample sprint log. Swagger generates browsable API documentation and lets developers try the CRUD endpoints interactively. Spring Boot exposes the hashtag endpoints, and MySQL keeps reusable, uniquely named hashtags for future entries.', CAST('2026-11-29 10:30:00.000000' AS DATETIME(6)), CAST('2026-11-29 10:30:00.000000' AS DATETIME(6)) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Add hashtag CRUD and API documentation')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Add automated API tests', 'Sample sprint log. JUnit organizes and runs repeatable checks for the API. Mockito creates mock dependencies so service and controller behavior can be tested in isolation without relying on a live database.', CAST('2026-12-02 14:00:00.000000' AS DATETIME(6)), CAST('2026-12-02 14:00:00.000000' AS DATETIME(6)) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Add automated API tests')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Build the journal frontend', 'Sample sprint log. HTML defines the page structure and form controls. CSS styles the layout and adapts it to different screen sizes. JavaScript loads entries from the API, renders them, filters by technology tags, and submits or deletes work logs.', CAST('2026-12-07 11:15:00.000000' AS DATETIME(6)), CAST('2026-12-07 11:15:00.000000' AS DATETIME(6)) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Build the journal frontend')"
+        - sql:
+            sql: "INSERT INTO journal_entries (title, content, created_at, updated_at) SELECT 'SAMPLE: Containerize the full stack and manage schema changes', 'Sample sprint log. Docker packages the frontend, API, and MySQL database into containers; Compose starts them together on a shared network. Liquibase applies ordered database changesets so schema setup is repeatable and versioned. CORS allows the browser frontend origin to call the backend API.', CAST('2026-12-10 16:45:00.000000' AS DATETIME(6)), CAST('2026-12-10 16:45:00.000000' AS DATETIME(6)) WHERE NOT EXISTS (SELECT 1 FROM journal_entries WHERE title = 'SAMPLE: Containerize the full stack and manage schema changes')"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('Java', 'SpringBoot', 'MySQL') WHERE e.title = 'SAMPLE: Build the journal entry API'"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('Swagger', 'SpringBoot', 'MySQL') WHERE e.title = 'SAMPLE: Add hashtag CRUD and API documentation'"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('JUnit', 'Mockito') WHERE e.title = 'SAMPLE: Add automated API tests'"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('JavaScript', 'HTML', 'CSS') WHERE e.title = 'SAMPLE: Build the journal frontend'"
+        - sql:
+            sql: "INSERT INTO journal_entry_hashtags (journal_entry_id, hashtag_id) SELECT e.id, h.id FROM journal_entries e JOIN hashtags h ON h.name IN ('Docker', 'Liquibase', 'MySQL', 'SpringBoot') WHERE e.title = 'SAMPLE: Containerize the full stack and manage schema changes'"
+
+  - changeSet:
+      id: 008-clean-demo-entry-descriptions
+      author: sprint-review
+      changes:
+        - sql:
+            sql: "UPDATE journal_entries SET content = REPLACE(content, 'Sample sprint log. ', '') WHERE title IN ('SAMPLE: Build the journal entry API', 'SAMPLE: Add hashtag CRUD and API documentation', 'SAMPLE: Add automated API tests', 'SAMPLE: Build the journal frontend', 'SAMPLE: Containerize the full stack and manage schema changes')"

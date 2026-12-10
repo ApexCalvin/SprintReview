@@ -30,6 +30,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
+        <!-- Applies versioned database schema changesets at application startup -->
+        <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+        </dependency>
         <!-- Request validation annotations such as @NotBlank and @Size -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

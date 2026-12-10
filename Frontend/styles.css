@@ -72,17 +72,11 @@ button:disabled { cursor: wait; opacity: .65; }
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 34px;
   height: 34px;
-  color: white;
-  background: var(--green);
   border-radius: 12px 12px 12px 4px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
-  font-style: italic;
-  line-height: 1;
+  object-fit: contain;
 }
 
 .tag-search {
@@ -190,6 +184,14 @@ button:disabled { cursor: wait; opacity: .65; }
   border-radius: 21px 21px 21px 7px;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 27px;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .eyebrow {
