@@ -1,0 +1,34 @@
+services:
+  # MySQL container: initializes the journal database and persists data in mysql-data.
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: journal
+      MYSQL_USER: journal
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-journal_dev_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-journal_root_dev_password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # API container: builds/runs the Spring Boot service and connects to the db container.
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/journal?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: journal
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-journal_dev_password}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:
