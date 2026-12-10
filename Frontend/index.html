@@ -1,100 +1,15 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ee">
-  <link rel="icon" type="image/svg+xml" href="assets/sprint-review-mark.svg">
-  <title>Sprint Review — Work log</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Sprint Review home">
-      <img class="brand-mark" src="assets/sprint-review-mark.svg" alt="" aria-hidden="true">
-      <span>Sprint Review</span>
-    </a>
-
-    <form class="tag-search" id="tag-search-form" role="search">
-      <label class="sr-only" for="tag-search-input">Search work log entries by technology hashtag</label>
-      <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="tag-search-input" type="search" placeholder="Search technology tags… try #Java" autocomplete="off">
-      <button class="search-submit" type="submit">Search</button>
-      <button class="search-clear" id="clear-search" type="button" aria-label="Clear hashtag search" hidden>×</button>
-    </form>
-
-    <div class="topbar-note"><span class="status-dot"></span> Your work, recorded</div>
-  </header>
-
-  <main class="page-shell" id="top">
-    <aside class="profile-pane" aria-labelledby="profile-title">
-      <div class="profile-card">
-        <div class="profile-avatar" aria-hidden="true">
-          <img src="assets/sprint-review-mark.svg" alt="">
-        </div>
-        <p class="eyebrow">YOUR WORK LOG</p>
-        <h1 id="profile-title">Your achievements,<br>captured.</h1>
-        <p class="profile-copy">Record what you worked on each sprint, the impact you made, and the tools and technologies you used.</p>
-        <div class="profile-divider"></div>
-        <div class="profile-stat">
-          <span class="stat-icon" aria-hidden="true">✳</span>
-          <span><strong id="entry-total">0</strong><small>work log entries</small></span>
-        </div>
-        <div class="profile-stat">
-          <span class="stat-icon" aria-hidden="true">#</span>
-          <span><strong id="hashtag-total">0</strong><small>technology tags</small></span>
-        </div>
-      </div>
-      <p class="privacy-note"><span aria-hidden="true">♡</span> Keep a record now. Revisit it when evaluation time comes.</p>
-    </aside>
-
-    <section class="journal-pane" aria-labelledby="feed-title">
-      <div class="feed-heading">
-        <div>
-          <p class="eyebrow">SPRINT NOTES</p>
-          <h2 id="feed-title">Hi developer, what did you accomplish this sprint?</h2>
-          <p class="feed-subtitle" id="feed-subtitle">A running record of your contributions, newest first.</p>
-        </div>
-        <button class="primary-button write-button" id="open-composer" type="button">
-          <span aria-hidden="true">＋</span> Log sprint work
-        </button>
-      </div>
-
-      <div class="active-filter" id="active-filter" hidden>
-        <span>Showing work tagged</span>
-        <strong id="active-filter-name"></strong>
-        <button type="button" id="remove-filter" aria-label="Remove hashtag filter">×</button>
-      </div>
-
-      <form class="composer-card" id="entry-form" hidden>
-        <div class="composer-heading">
-          <div>
-            <p class="eyebrow">NEW WORK LOG</p>
-            <h3>Log sprint work</h3>
-          </div>
-          <button class="icon-button close-composer" id="close-composer" type="button" aria-label="Close entry form">×</button>
-        </div>
-        <label class="field-label" for="entry-title">Sprint ID or board card</label>
-        <input class="text-field" id="entry-title" name="title" maxlength="200" placeholder="e.g. SPR-142 · Improve API response time" required>
-        <label class="field-label" for="entry-content">Work summary</label>
-        <textarea class="text-field content-field" id="entry-content" name="content" rows="6" placeholder="What did you work on?" required></textarea>
-        <label class="field-label" for="entry-hashtags">Tech tags <span class="field-hint">optional · comma or space separated</span></label>
-        <input class="text-field" id="entry-hashtags" name="hashtags" placeholder="#Java, #SpringBoot, #MySQL">
-        <div class="composer-footer">
-          <p class="composer-note">Tags are reused across entries.</p>
-          <div class="form-actions">
-            <button class="secondary-button" id="cancel-entry" type="button">Cancel</button>
-            <button class="primary-button" id="submit-entry" type="submit">Save work log</button>
-          </div>
-        </div>
-      </form>
-
-      <div class="feed-status" id="feed-status" role="status" aria-live="polite"></div>
-      <div class="entries-list" id="entries-list" aria-live="polite"></div>
-    </section>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080812" />
+    <meta name="description" content="A private work log for your sprint accomplishments." />
+    <link rel="icon" type="image/svg+xml" href="/assets/sprint-review-mark.svg" />
+    <title>Sprint Review — Work log</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" role="img" aria-labelledby="title desc">
   <title id="title">SprintReview full-stack architecture</title>
-  <desc id="desc">Browser loads the static frontend from Nginx and calls the Spring Boot API. The API connects to MySQL. Journal entries and reusable hashtags have a many-to-many relationship.</desc>
+  <desc id="desc">Browser loads the React frontend from the Vite development server or the production Nginx container and calls the Spring Boot API. The API connects to MySQL. Journal entries and reusable hashtags have a many-to-many relationship.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L10,5 L0,10 z" fill="#61738d"/>
@@ -26,28 +26,29 @@
   <rect x="38" y="300" width="208" height="154" rx="18" fill="#ffffff" stroke="#b9c8dc" stroke-width="2"/>
   <text x="62" y="336" class="section">Browser</text>
   <text x="62" y="365" class="small">Journal · localhost:5500</text>
-  <text x="62" y="389" class="small">API calls · localhost:8080</text>
-  <text x="62" y="425" class="tiny">CORS allows local UI origins</text>
+  <text x="62" y="389" class="small">Vite dev · localhost:5173</text>
+  <text x="62" y="413" class="small">API calls · localhost:8080</text>
+  <text x="62" y="437" class="tiny">CORS allows local UI origins</text>
 
   <!-- Compose boundary -->
   <rect x="280" y="142" width="1114" height="500" rx="24" fill="#eef4ff" stroke="#9cb7df" stroke-width="2" stroke-dasharray="10 8"/>
-  <text x="310" y="178" class="section">Docker Compose · three containers</text>
+  <text x="310" y="178" class="section">Docker Compose · three runtime containers</text>
 
   <!-- Frontend container -->
   <rect x="310" y="205" width="282" height="390" rx="20" fill="#ffffff" stroke="#4f9a80" stroke-width="3"/>
   <rect x="310" y="205" width="282" height="55" rx="18" fill="#e2f2eb"/>
-  <text x="334" y="240" class="label">Frontend · Nginx</text>
-  <text x="334" y="291" class="small">Serves the static UI</text>
+  <text x="334" y="240" class="label">Frontend · React / Vite</text>
+  <text x="334" y="291" class="small">Vite builds and serves React UI</text>
   <rect x="334" y="311" width="234" height="38" rx="9" fill="#f4f8f5"/>
-  <text x="349" y="336" class="tiny">index.html</text>
+  <text x="349" y="336" class="tiny">React components · JavaScript</text>
   <rect x="334" y="359" width="234" height="38" rx="9" fill="#f4f8f5"/>
-  <text x="349" y="384" class="tiny">styles.css</text>
+  <text x="349" y="384" class="tiny">Vite development server · port 5173</text>
   <rect x="334" y="407" width="234" height="38" rx="9" fill="#f4f8f5"/>
-  <text x="349" y="432" class="tiny">app.js</text>
+  <text x="349" y="432" class="tiny">Nginx serves production build</text>
   <text x="334" y="478" class="tiny">Shows newest entries first</text>
   <text x="334" y="501" class="tiny">Creates and deletes entries</text>
   <text x="334" y="524" class="tiny">Filters loaded entries by hashtag</text>
-  <text x="334" y="564" class="tiny">Host port 5500 → container 80</text>
+  <text x="334" y="564" class="tiny">Production port 5500 → container 80</text>
 
   <!-- API container -->
   <rect x="626" y="205" width="398" height="390" rx="20" fill="#ffffff" stroke="#5685c8" stroke-width="3"/>
@@ -112,8 +113,8 @@
   <!-- Technology stack -->
   <rect x="48" y="885" width="1344" height="66" rx="18" fill="#172a46"/>
   <text x="72" y="912" font-size="14" font-weight="700" fill="#ffffff">TECH</text>
-  <text x="72" y="936" font-size="13" fill="#d9e4f5">HTML · CSS · JavaScript</text>
-  <text x="317" y="936" font-size="13" fill="#d9e4f5">Nginx</text>
+  <text x="72" y="936" font-size="13" fill="#d9e4f5">React · JavaScript · CSS</text>
+  <text x="317" y="936" font-size="13" fill="#d9e4f5">Vite · Nginx</text>
   <text x="430" y="936" font-size="13" fill="#d9e4f5">Java 21</text>
   <text x="548" y="936" font-size="13" fill="#d9e4f5">Spring Boot 3.5</text>
   <text x="741" y="936" font-size="13" fill="#d9e4f5">Maven</text>

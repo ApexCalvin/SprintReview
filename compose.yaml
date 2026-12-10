@@ -32,7 +32,7 @@ services:
     ports:
       - "8080:8080"
 
-  # Frontend container: serves the static HTML, CSS, and JavaScript with Nginx.
+  # Frontend container: serves the production React bundle built with Vite through Nginx.
   frontend:
     build:
       context: ./Frontend

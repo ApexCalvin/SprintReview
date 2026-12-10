@@ -1,6 +1,6 @@
 # SprintReview Journal
 
-Private journal MVP with a static HTML/CSS/JavaScript frontend and a Spring Boot REST API. The backend uses Java 21, Maven, Spring Data JPA, Liquibase-managed database changes, and MySQL. Liquibase now creates and updates the database schema and loads sample data. Authentication is not implemented yet.
+Private journal MVP with a React/Vite frontend and a Spring Boot REST API. The backend uses Java 21, Maven, Spring Data JPA, Liquibase-managed database changes, and MySQL. Liquibase creates and updates the database schema and loads sample data. Authentication is not implemented yet.
 
 ## Architecture at a glance
 
@@ -12,11 +12,11 @@ To run the full app with Docker:
 
 - Docker Desktop, or Docker Engine with the Docker Compose v2 plugin, running on your machine.
 - A web browser.
-- Ports `5500`, `8080`, and `3306` available for the frontend, API, and MySQL database.
+- Ports `5500`, `5173`, `8080`, and `3306` available for the production frontend, Vite dev server, API, and MySQL database.
 
-The Docker setup includes MySQL, so you do not need to install it separately. To build or run the backend directly on your machine, install a Java 21 JDK and Apache Maven 3.6.3 or newer. Spring Boot 3.5.16 supports Maven 3.6.3 and later. [Spring Boot 3.5 system requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html)
+The Docker setup includes MySQL and Node.js, so neither needs to be installed on your machine for the Compose workflows. To run Vite directly on your machine, install Node.js 22.12 or newer. To build or run the backend directly, install a Java 21 JDK and Apache Maven 3.6.3 or newer. Spring Boot 3.5.16 supports Maven 3.6.3 and later. [Vite 8 requirements](https://vite.dev/blog/announcing-vite8) · [Spring Boot 3.5 requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html)
 
-## Run with Docker
+## Run the production-style Docker build
 
 From the `SprintReview` project root:
 
@@ -25,6 +25,16 @@ docker compose up --build
 ```
 
 Compose builds and starts three containers: the frontend, Spring Boot API, and MySQL database. Open the journal at [http://localhost:5500](http://localhost:5500). The API is available at `http://localhost:8080`; MySQL is exposed on port `3306`.
+
+## Develop the frontend with Vite
+
+For frontend development with hot reload, run this from the project root:
+
+```sh
+docker compose -f compose.yaml -f compose.dev.yaml up --build frontend-dev
+```
+
+This starts the Vite frontend plus its API and database dependencies. Open [http://localhost:5173](http://localhost:5173); saving a file under `Frontend` refreshes the browser automatically. Stop with Ctrl+C. This dev server runs in a Node 22 container, so Node.js does not need to be installed on the host.
 
 ### Open Swagger UI
 

@@ -1,0 +1,16 @@
+services:
+  # Vite development server with source bind mount and hot module reload.
+  frontend-dev:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080/api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./Frontend:/app
+      - /app/node_modules
+    depends_on:
+      - api
