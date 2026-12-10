@@ -25,22 +25,22 @@ public class JournalEntryController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public JournalEntry create(@Valid @RequestBody JournalEntryRequest request) {
+    public JournalEntryResponse create(@Valid @RequestBody JournalEntryRequest request) {
         return service.create(request);
     }
 
     @GetMapping
-    public List<JournalEntry> findAll() {
+    public List<JournalEntryResponse> findAll() {
         return service.findAll();
     }
 
     @GetMapping("/{id}")
-    public JournalEntry findById(@PathVariable Long id) {
+    public JournalEntryResponse findById(@PathVariable Long id) {
         return service.findById(id);
     }
 
     @PutMapping("/{id}")
-    public JournalEntry update(@PathVariable Long id, @Valid @RequestBody JournalEntryRequest request) {
+    public JournalEntryResponse update(@PathVariable Long id, @Valid @RequestBody JournalEntryRequest request) {
         return service.update(id, request);
     }
 

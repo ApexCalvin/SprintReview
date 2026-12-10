@@ -8,6 +8,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -22,38 +23,31 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(JournalEntryController.class)
 class JournalEntryControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
-
-    @MockitoBean
-    private JournalEntryService service;
+    @Autowired private MockMvc mockMvc;
+    @MockitoBean private JournalEntryService service;
 
     @Test
-    void createReturnsCreatedEntry() throws Exception {
-        when(service.create(any(JournalEntryRequest.class))).thenReturn(new JournalEntry("Title", "Content"));
-
-        mockMvc.perform(post("/api/entries")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"title\":\"Title\",\"content\":\"Content\"}"))
+    void createReturnsCreatedEntryAndHashtags() throws Exception {
+        when(service.create(any(JournalEntryRequest.class))).thenReturn(
+                new JournalEntryResponse(1L, "Title", "Content", null, null, Set.of("Travel")));
+        mockMvc.perform(post("/api/entries").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Title\",\"content\":\"Content\",\"hashtags\":[\"travel\"]}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.title").value("Title"))
-                .andExpect(jsonPath("$.content").value("Content"));
-
+                .andExpect(jsonPath("$.hashtags[0]").value("Travel"));
         verify(service).create(any(JournalEntryRequest.class));
     }
 
     @Test
     void createRejectsBlankTitle() throws Exception {
-        mockMvc.perform(post("/api/entries")
-                        .contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/entries").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"title\":\"  \",\"content\":\"Content\"}"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void findAllReturnsEntries() throws Exception {
-        when(service.findAll()).thenReturn(List.of(new JournalEntry("Title", "Content")));
-
+        when(service.findAll()).thenReturn(List.of(new JournalEntryResponse(1L, "Title", "Content", null, null, Set.of())));
         mockMvc.perform(get("/api/entries"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Title"));
@@ -61,8 +55,7 @@ class JournalEntryControllerTest {
 
     @Test
     void findByIdReturnsEntry() throws Exception {
-        when(service.findById(7L)).thenReturn(new JournalEntry("Title", "Content"));
-
+        when(service.findById(7L)).thenReturn(new JournalEntryResponse(7L, "Title", "Content", null, null, Set.of()));
         mockMvc.perform(get("/api/entries/7"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").value("Content"));
@@ -70,21 +63,18 @@ class JournalEntryControllerTest {
 
     @Test
     void updateReturnsUpdatedEntry() throws Exception {
-        when(service.update(eq(7L), any(JournalEntryRequest.class)))
-                .thenReturn(new JournalEntry("Updated", "Updated content"));
-
-        mockMvc.perform(put("/api/entries/7")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"title\":\"Updated\",\"content\":\"Updated content\"}"))
+        when(service.update(eq(7L), any(JournalEntryRequest.class))).thenReturn(
+                new JournalEntryResponse(7L, "Updated", "Updated content", null, null, Set.of("Work")));
+        mockMvc.perform(put("/api/entries/7").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Updated\",\"content\":\"Updated content\",\"hashtags\":[\"work\"]}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("Updated"));
+                .andExpect(jsonPath("$.title").value("Updated"))
+                .andExpect(jsonPath("$.hashtags[0]").value("Work"));
     }
 
     @Test
     void deleteReturnsNoContent() throws Exception {
-        mockMvc.perform(delete("/api/entries/7"))
-                .andExpect(status().isNoContent());
-
+        mockMvc.perform(delete("/api/entries/7")).andExpect(status().isNoContent());
         verify(service).delete(7L);
     }
 }

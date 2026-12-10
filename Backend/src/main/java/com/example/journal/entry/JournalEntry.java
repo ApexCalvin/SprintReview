@@ -5,11 +5,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import com.example.journal.hashtag.Hashtag;
 
 import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "journal_entries")
@@ -29,6 +35,12 @@ public class JournalEntry {
 
     @Column(nullable = false)
     private Instant updatedAt;
+
+    @ManyToMany
+    @JoinTable(name = "journal_entry_hashtags",
+            joinColumns = @JoinColumn(name = "journal_entry_id"),
+            inverseJoinColumns = @JoinColumn(name = "hashtag_id"))
+    private Set<Hashtag> hashtags = new HashSet<>();
 
     protected JournalEntry() {
     }
@@ -56,8 +68,21 @@ public class JournalEntry {
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 
-    public void update(String title, String content) {
+    public Set<Hashtag> getHashtags() { return hashtags; }
+
+    public void update(String title, String content, Set<Hashtag> hashtags) {
         this.title = title;
         this.content = content;
+        this.hashtags.clear();
+        this.hashtags.addAll(hashtags);
+    }
+
+    public void setHashtags(Set<Hashtag> hashtags) {
+        this.hashtags.clear();
+        this.hashtags.addAll(hashtags);
+    }
+
+    public void removeHashtag(Hashtag hashtag) {
+        this.hashtags.remove(hashtag);
     }
 }
