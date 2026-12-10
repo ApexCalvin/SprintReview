@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Stillnote — Your journal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Stillnote home">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>stillnote</span>
+    </a>
+
+    <form class="tag-search" id="tag-search-form" role="search">
+      <label class="sr-only" for="tag-search-input">Search journal entries by hashtag</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="tag-search-input" type="search" placeholder="Search by hashtag… try #Travel" autocomplete="off">
+      <button class="search-submit" type="submit">Search</button>
+      <button class="search-clear" id="clear-search" type="button" aria-label="Clear hashtag search" hidden>×</button>
+    </form>
+
+    <div class="topbar-note"><span class="status-dot"></span> Your quiet corner</div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <aside class="profile-pane" aria-labelledby="profile-title">
+      <div class="profile-card">
+        <div class="profile-avatar" aria-hidden="true">S</div>
+        <p class="eyebrow">A PERSONAL JOURNAL</p>
+        <h1 id="profile-title">Your space,<br>your pace.</h1>
+        <p class="profile-copy">A place to collect the little moments, the big thoughts, and everything in between.</p>
+        <div class="profile-divider"></div>
+        <div class="profile-stat">
+          <span class="stat-icon" aria-hidden="true">✳</span>
+          <span><strong id="entry-total">0</strong><small>journal entries</small></span>
+        </div>
+        <div class="profile-stat">
+          <span class="stat-icon" aria-hidden="true">#</span>
+          <span><strong id="hashtag-total">0</strong><small>unique hashtags</small></span>
+        </div>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">♡</span> Made for reflection. Sign-in can come later.</p>
+    </aside>
+
+    <section class="journal-pane" aria-labelledby="feed-title">
+      <div class="feed-heading">
+        <div>
+          <p class="eyebrow">YOUR JOURNAL</p>
+          <h2 id="feed-title">The things you wanted to remember.</h2>
+          <p class="feed-subtitle" id="feed-subtitle">A running record, from newest to oldest.</p>
+        </div>
+        <button class="primary-button write-button" id="open-composer" type="button">
+          <span aria-hidden="true">＋</span> Write an entry
+        </button>
+      </div>
+
+      <div class="active-filter" id="active-filter" hidden>
+        <span>Showing entries tagged</span>
+        <strong id="active-filter-name"></strong>
+        <button type="button" id="remove-filter" aria-label="Remove hashtag filter">×</button>
+      </div>
+
+      <form class="composer-card" id="entry-form" hidden>
+        <div class="composer-heading">
+          <div>
+            <p class="eyebrow">A MOMENT TO KEEP</p>
+            <h3>Write a new entry</h3>
+          </div>
+          <button class="icon-button close-composer" id="close-composer" type="button" aria-label="Close entry form">×</button>
+        </div>
+        <label class="field-label" for="entry-title">Title</label>
+        <input class="text-field" id="entry-title" name="title" maxlength="200" placeholder="Give this moment a name" required>
+        <label class="field-label" for="entry-content">Your entry</label>
+        <textarea class="text-field content-field" id="entry-content" name="content" rows="6" placeholder="What would you like to remember?" required></textarea>
+        <label class="field-label" for="entry-hashtags">Hashtags <span class="field-hint">optional · separate with commas or spaces</span></label>
+        <input class="text-field" id="entry-hashtags" name="hashtags" placeholder="#Travel, #SmallJoys">
+        <div class="composer-footer">
+          <p class="composer-note">Tags are saved without the # and reused across entries.</p>
+          <div class="form-actions">
+            <button class="secondary-button" id="cancel-entry" type="button">Cancel</button>
+            <button class="primary-button" id="submit-entry" type="submit">Save entry</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="feed-status" id="feed-status" role="status" aria-live="polite"></div>
+      <div class="entries-list" id="entries-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

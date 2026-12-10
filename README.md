@@ -2,6 +2,10 @@
 
 Small Spring Boot REST API for creating and managing journal entries. It uses Java 21, Maven, Spring Data JPA, and MySQL. Liquibase and authentication are intentionally deferred.
 
+## Architecture at a glance
+
+![SprintReview backend architecture](docs/backend-architecture.svg)
+
 ## Run with Docker
 
 From the `SprintReview/Backend` directory:
@@ -37,7 +41,8 @@ All endpoints use `/api/entries`. Request bodies for create and update:
 ```json
 {
   "title": "A journal entry",
-  "content": "Today I..."
+  "content": "Today I...",
+  "hashtags": ["Travel", "Outdoors"]
 }
 ```
 
@@ -49,6 +54,28 @@ All endpoints use `/api/entries`. Request bodies for create and update:
 | `PUT` | `/api/entries/{id}` | Replaces its title and content |
 | `DELETE` | `/api/entries/{id}` | Deletes it (`204 No Content`) |
 
-An entry response includes `id`, `title`, `content`, `createdAt`, and `updatedAt`. Missing IDs return `404`; blank titles or content are rejected.
+An entry response includes `id`, `title`, `content`, `createdAt`, `updatedAt`, and `hashtags`. Missing IDs return `404`; blank titles or content are rejected.
+
+Hashtags are reusable records. Entry requests may omit `hashtags` or provide an array of names. Names are stored without `#`, normalized to a capitalized form, and reused across entries. Repeating the same tag on one entry does not create a duplicate.
+
+## Hashtag API
+
+All hashtag endpoints use `/api/hashtags`. Create and update request bodies:
+
+```json
+{
+  "name": "Travel"
+}
+```
+
+| Method | Path | Result |
+| --- | --- | --- |
+| `POST` | `/api/hashtags` | Creates a hashtag (`201 Created`); duplicate names return `409 Conflict` |
+| `GET` | `/api/hashtags` | Lists saved hashtags |
+| `GET` | `/api/hashtags/{id}` | Gets one hashtag |
+| `PUT` | `/api/hashtags/{id}` | Renames a hashtag |
+| `DELETE` | `/api/hashtags/{id}` | Deletes the hashtag and unlinks it from entries (`204 No Content`) |
+
+Hashtag names are case-insensitively unique and capitalized (for example, `travel` becomes `Travel`). The `#` symbol is not stored. Deleting an entry leaves its hashtags available for reuse; deleting a hashtag removes its links from entries.
 
 Authentication is not implemented yet, so these endpoints do not enforce private access. Keep the service on a trusted local network until login is added.
