@@ -1,6 +1,4 @@
-package com.example.journal.repository;
-
-import com.example.journal.entity.JournalEntry;
+package com.example.journal.entry;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

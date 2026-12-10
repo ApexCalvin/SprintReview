@@ -1,4 +1,4 @@
-package com.example.journal.model;
+package com.example.journal.entry;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

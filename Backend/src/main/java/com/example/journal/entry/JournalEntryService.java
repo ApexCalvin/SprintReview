@@ -1,8 +1,4 @@
-package com.example.journal.service;
-
-import com.example.journal.entity.JournalEntry;
-import com.example.journal.model.JournalEntryRequest;
-import com.example.journal.repository.JournalEntryRepository;
+package com.example.journal.entry;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

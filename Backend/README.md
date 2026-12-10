@@ -4,17 +4,27 @@ Small Spring Boot REST API for creating and managing journal entries. It uses Ja
 
 ## Run with Docker
 
-From this `Backend` directory:
+From the `SprintReview/Backend` directory:
 
 ```sh
 docker compose up --build
 ```
 
-The API listens at `http://localhost:8080`; MySQL is exposed on port `3306`. To stop the services, press Ctrl+C, then run `docker compose down`. The database volume remains so entries survive a restart. To remove it too, use `docker compose down -v`.
+The API listens at `http://localhost:8080`; MySQL is exposed on port `3306`.
+
+### Open Swagger UI
+
+1. Start the containers with `docker compose up --build` from `SprintReview/Backend`.
+2. Wait for the API container to finish starting.
+3. Open [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) in your browser. You can try each endpoint from the page.
+
+The raw OpenAPI document is at [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs).
+
+To stop the services, press Ctrl+C, then run `docker compose down`. The database volume remains so entries survive a restart. To remove it too, use `docker compose down -v`.
 
 ## Run locally
 
-Start a MySQL server and create a database named `journal`, then set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` as needed. From this directory run:
+Start a MySQL server and create a database named `journal`, then set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` as needed. From `SprintReview/Backend`, run:
 
 ```sh
 mvn spring-boot:run

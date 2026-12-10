@@ -1,4 +1,4 @@
-package com.example.journal.entity;
+package com.example.journal.entry;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

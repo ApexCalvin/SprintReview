@@ -1,8 +1,4 @@
-package com.example.journal.controller;
-
-import com.example.journal.entity.JournalEntry;
-import com.example.journal.model.JournalEntryRequest;
-import com.example.journal.service.JournalEntryService;
+package com.example.journal.entry;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
