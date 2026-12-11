@@ -17,9 +17,13 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = {
+        // Production-style frontend: Compose publishes the Nginx container on port 5500.
         "http://localhost:5500",
+        // Same frontend through IPv4 loopback; browsers treat this as a distinct origin.
         "http://127.0.0.1:5500",
+        // Vite development server used for frontend hot reload on port 5173.
         "http://localhost:5173",
+        // Same Vite server through IPv4 loopback; browsers treat this as a distinct origin.
         "http://127.0.0.1:5173"
 })
 @RequestMapping("/api/hashtags")

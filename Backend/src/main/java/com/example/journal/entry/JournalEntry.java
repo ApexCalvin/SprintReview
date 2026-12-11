@@ -8,10 +8,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import com.example.journal.hashtag.Hashtag;
+import com.example.journal.account.Account;
 
 import java.time.Instant;
 import java.util.HashSet;
@@ -35,6 +37,11 @@ public class JournalEntry {
 
     @Column(nullable = false)
     private Instant updatedAt;
+
+    // Nullable while existing entries wait to be assigned to an account.
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
+    private Account owner;
 
     @ManyToMany
     @JoinTable(name = "journal_entry_hashtags",
@@ -67,6 +74,9 @@ public class JournalEntry {
     public String getContent() { return content; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
+    public Account getOwner() { return owner; }
+
+    public void setOwner(Account owner) { this.owner = owner; }
 
     public Set<Hashtag> getHashtags() { return hashtags; }
 

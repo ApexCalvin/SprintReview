@@ -208,3 +208,67 @@ databaseChangeLog:
       changes:
         - sql:
             sql: "UPDATE journal_entries SET content = REPLACE(content, 'Sample sprint log. ', '') WHERE title IN ('SAMPLE: Build the journal entry API', 'SAMPLE: Add hashtag CRUD and API documentation', 'SAMPLE: Add automated API tests', 'SAMPLE: Build the journal frontend', 'SAMPLE: Containerize the full stack and manage schema changes')"
+
+  - changeSet:
+      id: 009-add-account-ownership
+      author: sprint-review
+      changes:
+        - createTable:
+            tableName: app_users
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_app_users
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(254)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uq_app_users_email
+              - column:
+                  name: password_hash
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP(6)
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: journal_entries
+            columns:
+              - column:
+                  name: owner_id
+                  type: BIGINT
+        - addColumn:
+            tableName: hashtags
+            columns:
+              - column:
+                  name: owner_id
+                  type: BIGINT
+        - addForeignKeyConstraint:
+            baseTableName: journal_entries
+            baseColumnNames: owner_id
+            referencedTableName: app_users
+            referencedColumnNames: id
+            constraintName: fk_journal_entries_owner
+        - addForeignKeyConstraint:
+            baseTableName: hashtags
+            baseColumnNames: owner_id
+            referencedTableName: app_users
+            referencedColumnNames: id
+            constraintName: fk_hashtags_owner
+        - dropUniqueConstraint:
+            tableName: hashtags
+            constraintName: uq_hashtags_name
+        - addUniqueConstraint:
+            tableName: hashtags
+            columnNames: owner_id, name
+            constraintName: uq_hashtags_owner_name
